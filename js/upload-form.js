@@ -6,6 +6,8 @@ const MAX_HASHTAGS = 5;
 const MAX_COMMENT_LENGTH = 140;
 const HASHTAG_REGEXP = /^#[a-zа-яё0-9]{1,19}$/i;
 
+const isEscapeKey = (evt) => evt.key === 'Escape';
+
 const formElement = document.querySelector('.img-upload__form');
 const fileInputElement = formElement.querySelector('.img-upload__input');
 const overlayElement = formElement.querySelector('.img-upload__overlay');
@@ -67,14 +69,14 @@ pristine.addValidator(
 const isMessageOpened = () => Boolean(document.querySelector('.error, .success'));
 
 const onDocumentKeydown = (evt) => {
-  if (evt.key === 'Escape' && !isMessageOpened()) {
+  if (isEscapeKey(evt) && !isMessageOpened()) {
     evt.preventDefault();
     closeForm();
   }
 };
 
 const onFieldKeydown = (evt) => {
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     evt.stopPropagation();
   }
 };
@@ -126,7 +128,7 @@ const showMessage = (type) => {
   const closeButtonElement = messageElement.querySelector(`.${type}__button`);
 
   const onMessageKeydown = (evt) => {
-    if (evt.key === 'Escape') {
+    if (isEscapeKey(evt)) {
       evt.preventDefault();
       evt.stopPropagation();
       closeMessage();
@@ -135,7 +137,7 @@ const showMessage = (type) => {
 
   function closeMessage() {
     messageElement.remove();
-    document.removeEventListener('keydown', onMessageKeydown);
+    document.removeEventListener('keydown', onMessageKeydown, true);
   }
 
   closeButtonElement.addEventListener('click', closeMessage);
@@ -144,7 +146,7 @@ const showMessage = (type) => {
       closeMessage();
     }
   });
-  document.addEventListener('keydown', onMessageKeydown);
+  document.addEventListener('keydown', onMessageKeydown, true);
 
   document.body.append(messageElement);
 };

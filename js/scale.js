@@ -9,26 +9,23 @@ const scaleBiggerElement = document.querySelector('.scale__control--bigger');
 const scaleValueElement = document.querySelector('.scale__control--value');
 const previewElement = document.querySelector('.img-upload__preview img');
 
-let currentScale = SCALE_DEFAULT;
+const getScale = () => parseInt(scaleValueElement.value, 10);
 
 const setScale = (value) => {
-  currentScale = value;
-  scaleValueElement.value = `${currentScale}%`;
-  previewElement.style.transform = `scale(${currentScale / PERCENT_DIVISOR})`;
+  scaleValueElement.value = `${value}%`;
+  previewElement.style.transform = `scale(${value / PERCENT_DIVISOR})`;
+};
+
+const changeScale = (step) => {
+  const newScale = Math.min(Math.max(getScale() + step, SCALE_MIN), SCALE_MAX);
+  setScale(newScale);
 };
 
 const resetScale = () => setScale(SCALE_DEFAULT);
 
-scaleSmallerElement.addEventListener('click', () => {
-  if (currentScale > SCALE_MIN) {
-    setScale(currentScale - SCALE_STEP);
-  }
-});
+scaleSmallerElement.addEventListener('click', () => changeScale(-SCALE_STEP));
+scaleBiggerElement.addEventListener('click', () => changeScale(SCALE_STEP));
 
-scaleBiggerElement.addEventListener('click', () => {
-  if (currentScale < SCALE_MAX) {
-    setScale(currentScale + SCALE_STEP);
-  }
-});
+resetScale();
 
 export { resetScale };
